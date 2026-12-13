@@ -13,7 +13,8 @@
 ## Try it
 
 1. Add [All-in-One ChestUI](https://github.com/Kaim-Ru/AIOChestUI/releases) to your world.
-2. Add `BP` and `RP` of this repository, with `RP` above the resource pack of All-in-One ChestUI.
+2. Download `AIOChestUI_Examples_v*.mcaddon` from [Releases](../../releases), open it, and add both packs too.
+   Keep the resource pack above the one of All-in-One ChestUI.
 3. Use a clock, or run this command:
 
 ```
@@ -47,7 +48,7 @@ Link `BP` and `RP` into `development_behavior_packs` and `development_resource_p
 
 ## Release
 
-Set the same version in `package.json`, `BP/manifest.json` and `RP/manifest.json`, then push a tag such as `v1.0.0`.
+Set the same version in `package.json`, `BP/manifest.json` and `RP/manifest.json`, then push a tag such as `v0.2.0`.
 
 ## License
 

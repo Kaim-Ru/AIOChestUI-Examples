@@ -1,4 +1,4 @@
-# Pushing a tag such as v1.0.0 checks the packs and publishes a release with them.
+# Pushing a tag such as v0.2.0 checks the packs and publishes a release with them.
 name: Release
 
 on:
