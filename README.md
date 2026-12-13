@@ -12,7 +12,7 @@
 
 ## Try it
 
-1. Add [All-in-One ChestUI](https://github.com/Kaim-Ru/AIOChestUI/releases) 0.2.0 to your world.
+1. Add [All-in-One ChestUI](https://github.com/Kaim-Ru/AIOChestUI/releases) to your world.
 2. Add `BP` and `RP` of this repository, with `RP` above the resource pack of All-in-One ChestUI.
 3. Use a clock, or run this command:
 
