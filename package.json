@@ -1,0 +1,17 @@
+{
+  "name": "all-in-one-chestui-examples",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc",
+    "format": "prettier --write BP/scripts"
+  },
+  "devDependencies": {
+    "@bedrock-apis/env-types": "1.1.0-rc",
+    "@minecraft/server": "2.0.0",
+    "prettier": "3.10.2",
+    "typescript": "^7.0.2"
+  }
+}

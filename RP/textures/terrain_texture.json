@@ -1,0 +1,20 @@
+{
+  "resource_pack_name": "chestui_examples",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "chestui_examples_slot_blocker_mint": {
+      "textures": "textures/blocks/chestui_examples/slot_blocker_mint"
+    },
+    "chestui_examples_slot_blocker_book": {
+      "textures": "textures/blocks/chestui_examples/slot_blocker_book"
+    },
+    "chestui_examples_slot_blocker_shop": {
+      "textures": "textures/blocks/chestui_examples/slot_blocker_shop"
+    },
+    "chestui_examples_slot_blocker_bag": {
+      "textures": "textures/blocks/chestui_examples/slot_blocker_bag"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.0",
+  "chestui_examples:slot_blocker_mint": {
+    "sound": "stone"
+  },
+  "chestui_examples:slot_blocker_book": {
+    "sound": "stone"
+  },
+  "chestui_examples:slot_blocker_shop": {
+    "sound": "stone"
+  },
+  "chestui_examples:slot_blocker_bag": {
+    "sound": "stone"
+  }
+}

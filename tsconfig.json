@@ -1,0 +1,11 @@
+{
+  "include": ["BP/scripts/main.js"],
+  "compilerOptions": {
+    "strict": true,
+    "allowJs": true,
+    "checkJs": true,
+    "noLib": true,
+    "types": ["@bedrock-apis/env-types"],
+    "noEmit": true
+  }
+}

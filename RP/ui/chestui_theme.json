@@ -1,0 +1,84 @@
+// Adds the mint, book, shop, bag and pressed themes. This file sits at the same path as the All-in-One ChestUI RP's, so this pack must rank above it.
+{
+  "namespace": "chestui_theme",
+  "bg": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": {
+          "mint@chestui_theme.theme": {
+            "$chestui_theme_name": "mint",
+            "$chestui_theme_tex_1": "textures/ui/chestui_examples/mint_1",
+            "$chestui_theme_tex_2": "textures/ui/chestui_examples/mint_2",
+            "$chestui_theme_tex_3": "textures/ui/chestui_examples/mint_3",
+            "$chestui_theme_tex_4": "textures/ui/chestui_examples/mint_4",
+            "$chestui_theme_tex_5": "textures/ui/chestui_examples/mint_5",
+            "$chestui_theme_tex_6": "textures/ui/chestui_examples/mint_6"
+          }
+        }
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": {
+          "book@chestui_theme.theme": {
+            "$chestui_theme_name": "book",
+            "$chestui_theme_tex_1": "textures/ui/chestui_examples/book_1",
+            "$chestui_theme_tex_2": "textures/ui/chestui_examples/book_2",
+            "$chestui_theme_tex_3": "textures/ui/chestui_examples/book_3",
+            "$chestui_theme_tex_4": "textures/ui/chestui_examples/book_4",
+            "$chestui_theme_tex_5": "textures/ui/chestui_examples/book_5",
+            "$chestui_theme_tex_6": "textures/ui/chestui_examples/book_6"
+          }
+        }
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": {
+          "shop@chestui_theme.theme": {
+            "$chestui_theme_name": "shop",
+            "$chestui_theme_show_title": false,
+            "$chestui_theme_show_inventory": false,
+            "$chestui_theme_tex_1": "textures/ui/chestui_examples/shop_1",
+            "$chestui_theme_tex_2": "textures/ui/chestui_examples/shop_2",
+            "$chestui_theme_tex_3": "textures/ui/chestui_examples/shop_3",
+            "$chestui_theme_tex_4": "textures/ui/chestui_examples/shop_4",
+            "$chestui_theme_tex_5": "textures/ui/chestui_examples/shop_5",
+            "$chestui_theme_tex_6": "textures/ui/chestui_examples/shop_6"
+          }
+        }
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": {
+          "bag@chestui_theme.theme": {
+            "$chestui_theme_name": "bag",
+            "$chestui_theme_title_color": [1.0, 0.93, 0.8],
+            "$chestui_theme_inventory_color": [1.0, 0.93, 0.8],
+            "$chestui_theme_close_color": [1.0, 0.93, 0.8],
+            "$chestui_theme_tex_1": "textures/ui/chestui_examples/bag_1",
+            "$chestui_theme_tex_2": "textures/ui/chestui_examples/bag_2",
+            "$chestui_theme_tex_3": "textures/ui/chestui_examples/bag_3",
+            "$chestui_theme_tex_4": "textures/ui/chestui_examples/bag_4",
+            "$chestui_theme_tex_5": "textures/ui/chestui_examples/bag_5",
+            "$chestui_theme_tex_6": "textures/ui/chestui_examples/bag_6"
+          }
+        }
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": {
+          // Three pressed 3x3 buttons under the 9x3 slots; they show while a big button vanishes on click.
+          "pressed@chestui_theme.theme": {
+            "$chestui_theme_name": "pressed",
+            "$chestui_theme_tex_3": "textures/ui/chestui_examples/pressed_3"
+          }
+        }
+      }
+    ]
+  }
+}
