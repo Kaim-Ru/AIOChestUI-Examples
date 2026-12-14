@@ -6,6 +6,7 @@ import { openLocker } from "./examples/locker.js";
 import { openPages } from "./examples/pages.js";
 import { openShop } from "./examples/shop.js";
 import { openThemes } from "./examples/themes.js";
+import { openWheel } from "./examples/wheel.js";
 
 /** @type {Record<string, (player: import("@minecraft/server").Player, back: typeof openHub) => void>} */
 const EXAMPLES = {
@@ -15,13 +16,14 @@ const EXAMPLES = {
   d: openThemes,
   e: openLocker,
   f: openBigButtons,
+  g: openWheel,
 };
 
 /** A new ChestUI for each player, like a new ActionFormData each time; it goes away once closed. */
 export function openHub(
   /** @type {import("@minecraft/server").Player} */ player,
 ) {
-  const hub = new ChestUI(["####f####", "a#b#c#d#e", "####x####"]).title(
+  const hub = new ChestUI(["###f#g###", "a#b#c#d#e", "####x####"]).title(
     "ChestUI Examples",
   );
   withTheme(hub, "mint")
@@ -72,6 +74,10 @@ export function openHub(
         "§fBig Buttons",
         "§7Buttons that cover 3x3 slots",
       ),
+    )
+    .item(
+      "g",
+      named("minecraft:nether_star", "§eWheel", "§7Slots placed in a circle"),
     )
     .item("x", named("minecraft:barrier", "§cClose"), ({ player }) =>
       hub.close(player),

@@ -15,6 +15,9 @@
     },
     "chestui_examples_slot_blocker_bag": {
       "textures": "textures/blocks/chestui_examples/slot_blocker_bag"
+    },
+    "chestui_examples_spin_button": {
+      "textures": "textures/blocks/chestui_examples/spin_button"
     }
   }
 }

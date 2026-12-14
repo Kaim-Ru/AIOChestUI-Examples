@@ -1,6 +1,7 @@
 pack.name=All-in-One ChestUI Examples
-pack.description=Examples of the ChestUI API with the custom mint, book, shop, bag and pressed themes; use a clock or run /scriptevent examples:open
+pack.description=Examples of the ChestUI API with the custom mint, book, shop, bag, pressed and wheel themes; use a clock or run /scriptevent examples:open
 tile.chestui_examples:slot_blocker_mint.name=Slot Blocker (mint)
 tile.chestui_examples:slot_blocker_book.name=Slot Blocker (book)
 tile.chestui_examples:slot_blocker_shop.name=Slot Blocker (shop)
 tile.chestui_examples:slot_blocker_bag.name=Slot Blocker (bag)
+tile.chestui_examples:spin_button.name=Spin Button

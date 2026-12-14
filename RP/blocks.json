@@ -11,5 +11,8 @@
   },
   "chestui_examples:slot_blocker_bag": {
     "sound": "stone"
+  },
+  "chestui_examples:spin_button": {
+    "sound": "stone"
   }
 }
