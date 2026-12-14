@@ -15,7 +15,7 @@
     }
   ],
   "dependencies": [
-    { "uuid": "46f90d9d-09eb-4307-bc09-c321c9c320ce", "version": "0.2.0" },
+    { "uuid": "46f90d9d-09eb-4307-bc09-c321c9c320ce", "version": "0.3.0" },
     { "uuid": "36fb7047-d554-45ab-a8fe-6e5d9cf72ed2", "version": "0.2.0" }
   ],
   "metadata": { "product_type": "addon" }

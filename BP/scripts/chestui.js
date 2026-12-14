@@ -54,6 +54,22 @@ function getBus() {
 	if (!bus) throw new Error("ChestUI is not connected to the host.");
 	return bus;
 }
+function assertRows(rows) {
+	if (rows.length < 1 || rows.length > 6) throw new Error(`A layout needs 1-6 rows.`);
+	for (const [index, row] of rows.entries()) if (row.length !== 9) throw new Error(`Layout row ${index} must be 9 characters long, not ${row.length}.`);
+}
+function assertKey(key) {
+	if (key.length !== 1 || key === " ") throw new Error(`Invalid key "${key}": use one character other than a space.`);
+}
+function keyAt(rows, slot) {
+	return rows[Math.floor(slot / 9)]?.[slot % 9] ?? " ";
+}
+function slotsOf(rows, key) {
+	return allSlots(rows).filter((slot) => keyAt(rows, slot) === key);
+}
+function allSlots(rows) {
+	return [...Array(rows.length * 9).keys()];
+}
 // src/shared/text.ts
 function utf8Length(text) {
 	let length = 0;
@@ -72,34 +88,24 @@ function assertSlotOptions(options) {
 	else assertDisplaySlotOptions(options);
 }
 function assertInputSlotOptions(options) {
-	if (Object.entries(options).some(([name, value]) => name !== "input" && value !== void 0)) throw new Error("label, labelShadow, labelOffset, disabled, tooltip and sound only apply to display slots, not to input slots.");
+	if (Object.entries(options).some(([name, value]) => name !== "input" && value !== void 0)) throw new Error("label, labelShadow, labelOffset, disabled, tooltip, hideWhilePressed, buttonSize and sound only apply to display slots, not to input slots.");
 }
 function assertDisplaySlotOptions(options) {
-	const { label, labelOffset } = options;
+	const { label, labelOffset, buttonSize } = options;
 	if (label !== void 0 && utf8Length(label) > MAX_LABEL_BYTES) throw new Error(`label must be at most ${MAX_LABEL_BYTES} UTF-8 bytes.`);
 	const isOffsetInRange = (value) => Number.isInteger(value) && Math.abs(value) <= 49;
 	if (labelOffset !== void 0 && !(labelOffset.length === 2 && labelOffset.every(isOffsetInRange))) throw new Error(`labelOffset must be two whole numbers from -49 to 49.`);
+	if (buttonSize !== void 0 && !isButtonSize(buttonSize)) throw new Error(`buttonSize must be [width, height] in whole slots, up to 9 wide and 6 high.`);
+}
+function isButtonSize(size) {
+	const [width = 0, height = 0] = size;
+	const isCount = (value, max) => Number.isInteger(value) && value >= 1 && value <= max;
+	return size.length === 2 && isCount(width, 9) && isCount(height, 6);
 }
 // src/shared/displayItem.ts
 const MAX_LORE_LINES = 19;
 function assertDisplayLore(lore) {
 	if (lore.length > MAX_LORE_LINES) throw new Error(`Display items can have at most ${MAX_LORE_LINES} lore lines.`);
-}
-function assertRows(rows) {
-	if (rows.length < 1 || rows.length > 6) throw new Error(`A layout needs 1-6 rows.`);
-	for (const [index, row] of rows.entries()) if (row.length !== 9) throw new Error(`Layout row ${index} must be 9 characters long, not ${row.length}.`);
-}
-function assertKey(key) {
-	if (key.length !== 1 || key === " ") throw new Error(`Invalid key "${key}": use one character other than a space.`);
-}
-function keyAt(rows, slot) {
-	return rows[Math.floor(slot / 9)]?.[slot % 9] ?? " ";
-}
-function slotsOf(rows, key) {
-	return allSlots(rows).filter((slot) => keyAt(rows, slot) === key);
-}
-function allSlots(rows) {
-	return [...Array(rows.length * 9).keys()];
 }
 // src/shared/players.ts
 function playerById(id) {
@@ -120,7 +126,7 @@ function assertTitle(title, theme) {
 	if (utf8Length(title + themeToken(theme)) > 256) throw new Error(`title must be at most 256 UTF-8 bytes including the theme token.`);
 }
 // src/shared/slotTags.ts
-const SLOT_TAG = /^chestui:(?<slot>\d+):(?<name>input|disabled|notooltip|noshadow|offset|label|sound)(?::(?<value>[\s\S]*))?$/;
+const SLOT_TAG = /^chestui:(?<slot>\d+):(?<name>input|disabled|notooltip|noshadow|hidepressed|size|offset|label|sound)(?::(?<value>[\s\S]*))?$/;
 const DEFAULT_SOUND = "random.click";
 const slotTagPrefix = (slot) => `chestui:${slot}:`;
 /** The flags of every slot; tags that are not about slots are ignored. */
@@ -139,6 +145,8 @@ function defaultSlotFlags() {
 		disabled: false,
 		tooltip: true,
 		labelShadow: true,
+		hideWhilePressed: false,
+		buttonSize: [1, 1],
 		labelOffset: [0, 0],
 		sound: DEFAULT_SOUND
 	};
@@ -157,6 +165,12 @@ function applySlotTag(flags, name, value = "") {
 		case "noshadow":
 			flags.labelShadow = false;
 			break;
+		case "hidepressed":
+			flags.hideWhilePressed = true;
+			break;
+		case "size":
+			flags.buttonSize = parseButtonSize(value);
+			break;
 		case "offset":
 			flags.labelOffset = parseOffset(value);
 			break;
@@ -171,17 +185,27 @@ function parseOffset(text) {
 	const clamp = (value = 0) => Math.max(-49, Math.min(49, value));
 	return [clamp(x), clamp(y)];
 }
+function parseButtonSize(text) {
+	const [width = 1, height = 1, ...rest] = text.split(",").map(Number);
+	return isButtonSize([
+		width,
+		height,
+		...rest
+	]) ? [width, height] : [1, 1];
+}
 /** The tags that {@link parseSlotTags} reads `options` of `slot` back from. */
 function slotTagsOf(slot, options) {
 	return settingsOf(options).map((setting) => slotTagPrefix(slot) + setting);
 }
 function settingsOf(options) {
 	if (options.input) return ["input"];
-	const { disabled, tooltip, labelShadow, labelOffset, sound, label } = options;
+	const { disabled, tooltip, labelShadow, hideWhilePressed, buttonSize, labelOffset, sound, label } = options;
 	const settings = [];
 	if (disabled) settings.push("disabled");
 	if (tooltip === false) settings.push("notooltip");
 	if (labelShadow === false) settings.push("noshadow");
+	if (hideWhilePressed) settings.push("hidepressed");
+	if (buttonSize) settings.push(`size:${buttonSize.join(",")}`);
 	if (labelOffset) settings.push(`offset:${labelOffset.join(",")}`);
 	if (sound !== void 0) settings.push(`sound:${sound || ""}`);
 	if (label !== void 0) settings.push(`label:${label}`);
@@ -484,6 +508,7 @@ var ChestUI = class {
 	}
 	/**
 	* Clicks `slot` for `player` as if they had: the item vanishes for a moment, the sound plays and onClick fires.
+	* An empty slot only plays the sound.
 	* Does nothing unless the player has this screen open and the slot is a clickable display slot.
 	*/
 	click(player, slot) {

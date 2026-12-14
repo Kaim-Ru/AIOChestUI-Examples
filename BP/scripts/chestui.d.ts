@@ -20,6 +20,16 @@ interface DisplaySlotOptions {
   disabled?: boolean;
   /** Shows the tooltip on hover or tap. Defaults to true. */
   tooltip?: boolean;
+  /** Hides the item until the player lets go of the button, so a pressed button can be drawn behind it. Touch does not use this. */
+  hideWhilePressed?: boolean;
+  /**
+   * Makes the slot a button of `[width, height]` slots around itself, up to 9 wide and 6 high, for an item drawn that large.
+   * It lies over the slots it reaches, which cannot be clicked there, and hides while pressed as with `hideWhilePressed`.
+   * It spreads the same distance to every side, so an even number ends halfway across slots; a theme that moves the slot
+   * by 9 pixels (`$chestui_slot_<n>_x` and `_y`) lines it up with them.
+   * Does nothing while `disabled`.
+   */
+  buttonSize?: readonly [number, number];
   /** Draws the label with a shadow, as item counts have. Defaults to true. */
   labelShadow?: boolean;
   /** Moves the label from the count's place by `[x, y]` pixels, right and down; whole numbers from -{@link MAX_LABEL_OFFSET} to {@link MAX_LABEL_OFFSET}. */
@@ -70,6 +80,7 @@ interface ChestUICloseEvent {
  * A saved UI stays after its last viewer closes it and after the world closes; only a UI with an ID can be saved.
  * Making a ChestUI with the ID of a UI that is still there takes that one over:
  * its input slots keep what they hold, and everything the script does not set stays as it was.
+ * Only one ChestUI in a script can use an ID at a time, so making a second one throws until the first is removed.
  */
 type ChestUIOptions = {
   id?: undefined;
@@ -161,6 +172,7 @@ export declare class ChestUI<const L extends ChestUILayouts = AnyLayoutsSoBareCh
   close(player?: Player): this;
   /**
    * Clicks `slot` for `player` as if they had: the item vanishes for a moment, the sound plays and onClick fires.
+   * An empty slot only plays the sound.
    * Does nothing unless the player has this screen open and the slot is a clickable display slot.
    */
   click(player: Player, slot: number): this;
