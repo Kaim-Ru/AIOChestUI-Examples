@@ -50,7 +50,7 @@ export function give(player, items) {
       player.getComponent("minecraft:inventory")
     ).container;
   for (const item of items) {
-    const rest = inventory?.addItem(item) ?? item;
+    const rest = inventory ? inventory.addItem(item) : item;
     if (rest) player.dimension.spawnItem(rest, player.location);
   }
 }
