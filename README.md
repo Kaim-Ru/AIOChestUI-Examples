@@ -25,15 +25,15 @@
 
 ## Examples
 
-| Example | What it shows |
-| --- | --- |
-| [Pages](BP/scripts/examples/pages.js) | Changes the items without closing the screen, and clicks a slot from the script |
-| [Shop](BP/scripts/examples/shop.js) | Takes emeralds in an input slot, and updates the prices as they go in |
-| [Saved Bag](BP/scripts/examples/bag.js) | Gives each player a bag that keeps its items after a restart |
-| [Themes](BP/scripts/examples/themes.js) | Restyles the open screen with the built-in themes and custom ones |
-| [Locker](BP/scripts/examples/locker.js) | Turns display slots into input slots and back |
-| [Big Buttons](BP/scripts/examples/bigButtons.js) | Draws buttons that cover 3x3 slots |
-| [Wheel](BP/scripts/examples/wheel.js) | Moves the slots into a circle with a theme, and spins the prizes in it |
+| Example                                          | What it shows                                                                   |
+| ------------------------------------------------ | ------------------------------------------------------------------------------- |
+| [Pages](BP/scripts/examples/pages.js)            | Changes the items without closing the screen, and clicks a slot from the script |
+| [Shop](BP/scripts/examples/shop.js)              | Takes emeralds in an input slot, and updates the prices as they go in           |
+| [Saved Bag](BP/scripts/examples/bag.js)          | Gives each player a bag that keeps its items after a restart                    |
+| [Themes](BP/scripts/examples/themes.js)          | Restyles the open screen with the built-in themes and custom ones               |
+| [Locker](BP/scripts/examples/locker.js)          | Turns display slots into input slots and back                                   |
+| [Big Buttons](BP/scripts/examples/bigButtons.js) | Draws buttons that cover 3x3 slots                                              |
+| [Wheel](BP/scripts/examples/wheel.js)            | Moves the slots into a circle with a theme, and spins the prizes in it          |
 
 [hub.js](BP/scripts/hub.js) is the menu that opens them.
 [chestui_theme.json](RP/ui/chestui_theme.json) shows how a resource pack adds its own themes.
