@@ -8,6 +8,8 @@ type ChestUICloseReason = "PlayerClosed" | "PlayerDied" | "PlayerLeft" | "Player
 export declare const MAX_LABEL_BYTES: number;
 /** The farthest `labelOffset` moves a label, in pixels; the RP reads each offset plus this as two digits. */
 export declare const MAX_LABEL_OFFSET = 49;
+/** The point of the slot that the same point of the label sits on. */
+type LabelAlign = "bottom_right" | "top_right" | "bottom_left" | "top_left" | "center";
 /** Options for a display slot, which shows an item that players cannot take. */
 interface DisplaySlotOptions {
   input?: false;
@@ -32,7 +34,12 @@ interface DisplaySlotOptions {
   buttonSize?: readonly [number, number];
   /** Draws the label with a shadow, as item counts have. Defaults to true. */
   labelShadow?: boolean;
-  /** Moves the label from the count's place by `[x, y]` pixels, right and down; whole numbers from -{@link MAX_LABEL_OFFSET} to {@link MAX_LABEL_OFFSET}. */
+  /**
+   * Which point of the slot the label is lined up with, by the same point of the label: `"bottom_right"` (the count's place,
+   * the default), `"top_right"`, `"bottom_left"`, `"top_left"` or `"center"`.
+   */
+  labelAlign?: LabelAlign;
+  /** Moves the label from where `labelAlign` puts it by `[x, y]` pixels, right and down; whole numbers from -{@link MAX_LABEL_OFFSET} to {@link MAX_LABEL_OFFSET}. */
   labelOffset?: readonly [number, number];
   /** The sound ID played to the player who clicks, `"random.click"` unless set; `false` plays nothing. */
   sound?: string | false;
@@ -203,4 +210,4 @@ export declare class ChestUI<const L extends ChestUILayouts = AnyLayoutsSoBareCh
   private handleClick;
   private handleInput;
 }
-export type { ChestUIClickEvent, ChestUICloseEvent, ChestUICloseReason, ChestUIInputEvent, ChestUIKey, ChestUILayoutName, ChestUILayouts, ChestUIOptions, ChestUIRows, DisplaySlotOptions, InputSlotOptions, SlotOptions };
+export type { ChestUIClickEvent, ChestUICloseEvent, ChestUICloseReason, ChestUIInputEvent, ChestUIKey, ChestUILayoutName, ChestUILayouts, ChestUIOptions, ChestUIRows, DisplaySlotOptions, InputSlotOptions, LabelAlign, SlotOptions };

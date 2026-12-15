@@ -83,16 +83,24 @@ function utf8Length(text) {
 const MAX_LABEL_BYTES = 99 - utf8Length("§r");
 /** The farthest `labelOffset` moves a label, in pixels; the RP reads each offset plus this as two digits. */
 const MAX_LABEL_OFFSET = 49;
+const LABEL_ALIGNS = [
+	"bottom_right",
+	"top_right",
+	"bottom_left",
+	"top_left",
+	"center"
+];
 function assertSlotOptions(options) {
 	if (options.input) assertInputSlotOptions(options);
 	else assertDisplaySlotOptions(options);
 }
 function assertInputSlotOptions(options) {
-	if (Object.entries(options).some(([name, value]) => name !== "input" && value !== void 0)) throw new Error("label, labelShadow, labelOffset, disabled, tooltip, hideWhilePressed, buttonSize and sound only apply to display slots, not to input slots.");
+	if (Object.entries(options).some(([name, value]) => name !== "input" && value !== void 0)) throw new Error("label, labelShadow, labelAlign, labelOffset, disabled, tooltip, hideWhilePressed, buttonSize and sound only apply to display slots, not to input slots.");
 }
 function assertDisplaySlotOptions(options) {
-	const { label, labelOffset, buttonSize } = options;
+	const { label, labelAlign, labelOffset, buttonSize } = options;
 	if (label !== void 0 && utf8Length(label) > MAX_LABEL_BYTES) throw new Error(`label must be at most ${MAX_LABEL_BYTES} UTF-8 bytes.`);
+	if (labelAlign !== void 0 && !LABEL_ALIGNS.includes(labelAlign)) throw new Error(`labelAlign must be one of ${LABEL_ALIGNS.join(", ")}.`);
 	const isOffsetInRange = (value) => Number.isInteger(value) && Math.abs(value) <= 49;
 	if (labelOffset !== void 0 && !(labelOffset.length === 2 && labelOffset.every(isOffsetInRange))) throw new Error(`labelOffset must be two whole numbers from -49 to 49.`);
 	if (buttonSize !== void 0 && !isButtonSize(buttonSize)) throw new Error(`buttonSize must be [width, height] in whole slots, up to 9 wide and 6 high.`);
@@ -126,7 +134,7 @@ function assertTitle(title, theme) {
 	if (utf8Length(title + themeToken(theme)) > 256) throw new Error(`title must be at most 256 UTF-8 bytes including the theme token.`);
 }
 // src/shared/slotTags.ts
-const SLOT_TAG = /^chestui:(?<slot>\d+):(?<name>input|disabled|notooltip|noshadow|hidepressed|size|offset|label|sound)(?::(?<value>[\s\S]*))?$/;
+const SLOT_TAG = /^chestui:(?<slot>\d+):(?<name>input|disabled|notooltip|noshadow|hidepressed|size|align|offset|label|sound)(?::(?<value>[\s\S]*))?$/;
 const DEFAULT_SOUND = "random.click";
 const slotTagPrefix = (slot) => `chestui:${slot}:`;
 /** The flags of every slot; tags that are not about slots are ignored. */
@@ -147,6 +155,7 @@ function defaultSlotFlags() {
 		labelShadow: true,
 		hideWhilePressed: false,
 		buttonSize: [1, 1],
+		labelAlign: "bottom_right",
 		labelOffset: [0, 0],
 		sound: DEFAULT_SOUND
 	};
@@ -171,6 +180,9 @@ function applySlotTag(flags, name, value = "") {
 		case "size":
 			flags.buttonSize = parseButtonSize(value);
 			break;
+		case "align":
+			flags.labelAlign = parseLabelAlign(value);
+			break;
 		case "offset":
 			flags.labelOffset = parseOffset(value);
 			break;
@@ -179,6 +191,9 @@ function applySlotTag(flags, name, value = "") {
 			break;
 		case "sound": flags.sound = value;
 	}
+}
+function parseLabelAlign(text) {
+	return LABEL_ALIGNS.find((align) => align === text) ?? "bottom_right";
 }
 function parseOffset(text) {
 	const [x, y] = text.split(",").map((part) => Math.round(Number(part)) || 0);
@@ -199,13 +214,14 @@ function slotTagsOf(slot, options) {
 }
 function settingsOf(options) {
 	if (options.input) return ["input"];
-	const { disabled, tooltip, labelShadow, hideWhilePressed, buttonSize, labelOffset, sound, label } = options;
+	const { disabled, tooltip, labelShadow, hideWhilePressed, buttonSize, labelAlign, labelOffset, sound, label } = options;
 	const settings = [];
 	if (disabled) settings.push("disabled");
 	if (tooltip === false) settings.push("notooltip");
 	if (labelShadow === false) settings.push("noshadow");
 	if (hideWhilePressed) settings.push("hidepressed");
 	if (buttonSize) settings.push(`size:${buttonSize.join(",")}`);
+	if (labelAlign) settings.push(`align:${labelAlign}`);
 	if (labelOffset) settings.push(`offset:${labelOffset.join(",")}`);
 	if (sound !== void 0) settings.push(`sound:${sound || ""}`);
 	if (label !== void 0) settings.push(`label:${label}`);
