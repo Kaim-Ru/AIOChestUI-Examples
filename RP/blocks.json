@@ -14,5 +14,11 @@
   },
   "chestui_examples:spin_button": {
     "sound": "stone"
+  },
+  "chestui_examples:page_previous": {
+    "sound": "stone"
+  },
+  "chestui_examples:page_next": {
+    "sound": "stone"
   }
 }

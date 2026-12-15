@@ -1,4 +1,4 @@
-// Adds the mint, book, shop, bag, pressed and wheel themes. This file sits at the same path as the All-in-One ChestUI RP's, so this pack must rank above it.
+// Adds the mint, book, shop, bag, pressed, wheel and allitems themes. This file sits at the same path as the All-in-One ChestUI RP's, so this pack must rank above it.
 {
   "namespace": "chestui_theme",
   "bg": {
@@ -113,6 +113,21 @@
             "$chestui_slot_7_y": -56,
             "$chestui_slot_8_x": -72,
             "$chestui_slot_8_y": -33
+          }
+        }
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": {
+          // Only for six rows: a starry night sky. The bottom row has the page buttons pressed at both ends,
+          // which show while a button is held down, and a plate in the middle for the page number.
+          "allitems@chestui_theme.theme": {
+            "$chestui_theme_name": "allitems",
+            "$chestui_theme_title_color": [0.85, 1.0, 0.58],
+            "$chestui_theme_inventory_color": [0.85, 1.0, 0.58],
+            "$chestui_theme_close_color": [0.85, 1.0, 0.58],
+            "$chestui_theme_tex_6": "textures/ui/chestui_examples/allitems_6"
           }
         }
       }

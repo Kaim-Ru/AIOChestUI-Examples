@@ -1,2 +1,2 @@
 pack.name=All-in-One ChestUI Examples
-pack.description=Examples of the ChestUI API with the custom mint, book, shop, bag, pressed and wheel themes; use a clock or run /scriptevent examples:open
+pack.description=Examples of the ChestUI API with the custom mint, book, shop, bag, pressed, wheel and allitems themes; use a clock or run /scriptevent examples:open, or a compass for every item

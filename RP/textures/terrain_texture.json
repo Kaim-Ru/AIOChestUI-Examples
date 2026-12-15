@@ -18,6 +18,12 @@
     },
     "chestui_examples_spin_button": {
       "textures": "textures/blocks/chestui_examples/spin_button"
+    },
+    "chestui_examples_page_previous": {
+      "textures": "textures/blocks/chestui_examples/page_previous"
+    },
+    "chestui_examples_page_next": {
+      "textures": "textures/blocks/chestui_examples/page_next"
     }
   }
 }
