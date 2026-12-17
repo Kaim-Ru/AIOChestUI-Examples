@@ -84,7 +84,7 @@
         "operation": "insert_back",
         "value": {
           // Only for one row. Slots 0-7 form a ring, clockwise from the top, and slot 8 is its centre;
-          // each is moved from its usual place onto the square drawn for it in the texture.
+          // each is placed on the square drawn for it in the texture.
           // The square of slot 8 is a pressed button; it shows while the spin button is held down.
           "wheel@chestui_theme.theme": {
             "$chestui_theme_name": "wheel",
@@ -95,24 +95,24 @@
             "$chestui_theme_frames": 4,
             "$chestui_theme_fps": 1,
             "$chestui_theme_tex_1": "textures/ui/chestui_examples/wheel_1",
-            "$chestui_slot_0_x": 72,
-            "$chestui_slot_0_y": -67,
-            "$chestui_slot_1_x": 77,
-            "$chestui_slot_1_y": -56,
-            "$chestui_slot_2_x": 70,
-            "$chestui_slot_2_y": -33,
-            "$chestui_slot_3_x": 41,
-            "$chestui_slot_3_y": -10,
-            "$chestui_slot_4_x": 0,
-            "$chestui_slot_4_y": 1,
-            "$chestui_slot_5_x": -41,
-            "$chestui_slot_5_y": -10,
-            "$chestui_slot_6_x": -70,
-            "$chestui_slot_6_y": -33,
-            "$chestui_slot_7_x": -77,
-            "$chestui_slot_7_y": -56,
-            "$chestui_slot_8_x": -72,
-            "$chestui_slot_8_y": -33
+            "$chestui_slot_0_x": 143,
+            "$chestui_slot_0_y": 18,
+            "$chestui_slot_1_x": 166,
+            "$chestui_slot_1_y": 29,
+            "$chestui_slot_2_x": 177,
+            "$chestui_slot_2_y": 52,
+            "$chestui_slot_3_x": 166,
+            "$chestui_slot_3_y": 75,
+            "$chestui_slot_4_x": 143,
+            "$chestui_slot_4_y": 86,
+            "$chestui_slot_5_x": 120,
+            "$chestui_slot_5_y": 75,
+            "$chestui_slot_6_x": 109,
+            "$chestui_slot_6_y": 52,
+            "$chestui_slot_7_x": 120,
+            "$chestui_slot_7_y": 29,
+            "$chestui_slot_8_x": 143,
+            "$chestui_slot_8_y": 52
           }
         }
       },
