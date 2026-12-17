@@ -4,26 +4,26 @@
     "name": "pack.name",
     "description": "pack.description",
     "uuid": "36fb7047-d554-45ab-a8fe-6e5d9cf72ed2",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "min_engine_version": "1.26.70"
   },
   "modules": [
     {
       "type": "data",
       "uuid": "76d47e09-c591-496c-83ea-9aa2ef3aa65c",
-      "version": "0.4.0"
+      "version": "0.5.0"
     },
     {
       "type": "script",
       "language": "javascript",
       "uuid": "b8f37a14-0923-41af-8005-778b0d5ca553",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "entry": "scripts/main.js"
     }
   ],
   "dependencies": [
-    { "uuid": "3bc1ef04-c8b0-4e72-bf68-96e39f32428e", "version": "0.4.0" },
-    { "uuid": "82f4b444-08b8-4531-8939-83cdc70ece19", "version": "0.4.0" },
+    { "uuid": "3bc1ef04-c8b0-4e72-bf68-96e39f32428e", "version": "0.5.0" },
+    { "uuid": "82f4b444-08b8-4531-8939-83cdc70ece19", "version": "0.5.0" },
     { "module_name": "@minecraft/server", "version": "2.0.0" }
   ],
   "metadata": { "product_type": "addon" }
